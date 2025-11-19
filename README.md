@@ -33,7 +33,8 @@ dataset에 있는 gait trajectory를 시각화하는 모듈.
 ---
 
 # 🚀 실행 방법
-
+## ▶️ 가상환경(python=3.8.18) 설치 후 라이브러리 설치
+pip install -r requirements.txt
 ## ▶️ Clustering 실행
 python clustering_DTC/optuna_bss.py
 ## ▶️ Visualization 실행
