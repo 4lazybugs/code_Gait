@@ -41,7 +41,7 @@ mean_idx  = np.linspace(0, 100, mean_hip_ang.size, endpoint=False)
 row_idxs = list(range(0,8))
 joint_list = ['Hip', 'Knee', 'Ankle']
 
-patient_num = [f"patient{n}" for n in patient_num]+ [f"{k:02d}vae{n}" for k in range(1, 6) for n in patient_num]
+patient_num = [f"patient{n}" for n in patient_num]+ [f"{k:02d}_{n}" for k in range(1, 6) for n in patient_num]
 patient_dic = {num: idx for idx, num in enumerate(patient_num)}
 
 # 3) 각 chunk 순회
@@ -97,5 +97,5 @@ for pid, chunk in zip(patient_num, chunks):
 
         base = 'visualize/saved_figs_sample'
         os.makedirs(base, exist_ok=True)
-        save_path = os.path.join(base, f'{pid}_{joint}.png')
+        save_path = os.path.join(base, f'sample_{pid}_{joint}.png')
         plt.savefig(save_path, dpi=300)
