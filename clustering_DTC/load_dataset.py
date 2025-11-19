@@ -47,7 +47,7 @@ class CustomDataset(Dataset):
 def get_long_loader(args):
     # 데이터 로드
     if args.mode == 'sample':
-        dataset_dir = "../dataset/sample_trajs.xlsx"
+        dataset_dir = "dataset/sample_trajs.xlsx"
         df_total = pd.read_excel(dataset_dir, engine='openpyxl', sheet_name='Sheet1', header=0)
         df_angle_2 = df_total.rename(columns={'Unnamed: 0':'name'})
         df_total = df_total.drop('Unnamed: 0', axis=1)

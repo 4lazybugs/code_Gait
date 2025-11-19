@@ -503,7 +503,7 @@ if __name__ == "__main__":
     # Measure start time
     start_time = time.time()
 
-    base = 'results/'
+    base = 'clustering_DTC/results/'
     result_id = args.result_info
     out_dir = os.path.join(base, result_id)
     os.makedirs(out_dir, exist_ok=True)
@@ -715,7 +715,7 @@ if __name__ == "__main__":
 
     # 클러스터 멤버 딕셔너리를 피클 파일로 저장
     dict_output_filename = "cluster_members_all.pkl"
-    dict_output_filpath = f'results/pickle/{args.result_info}'
+    dict_output_filpath = f'clustering_DTC/results/pickle/{args.result_info}'
     os.makedirs(dict_output_filpath, exist_ok=True)
     dict_output_filename = os.path.join(dict_output_filpath, dict_output_filename)
     with open(dict_output_filename, "wb") as f:
