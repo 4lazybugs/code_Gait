@@ -90,8 +90,8 @@ def visualize_combined_learning_curves(ae_losses, clustering_losses, n_clusters,
     plt.ylim(bottom=0)
     
     plt.tight_layout()
-    os.makedirs("results/combined_learning_curves", exist_ok=True)
-    plt.savefig(f"results/combined_learning_curves/{filename}", dpi=300)
+    os.makedirs("clustering_DTC/results/combined_learning_curves", exist_ok=True)
+    plt.savefig(f"clustering_DTC/results/combined_learning_curves/{filename}", dpi=300)
     plt.close()
 
 def visualize_learning_curves(ae_losses, clustering_losses, n_clusters, filename):
@@ -117,8 +117,8 @@ def visualize_learning_curves(ae_losses, clustering_losses, n_clusters, filename
     plt.grid(True)
     
     plt.tight_layout()
-    os.makedirs("results/learning_curves", exist_ok=True)
-    plt.savefig(f"results/learning_curves/{filename}", dpi=300)
+    os.makedirs("clustering_DTC/results/learning_curves", exist_ok=True)
+    plt.savefig(f"clustering_DTC/results/learning_curves/{filename}", dpi=300)
     plt.close()
 
 def normalized_entropy_and_p(cluster_counts, eps=1e-12):
@@ -171,10 +171,10 @@ def pretrain_autoencoder(args, lr_ae, epochs_ae, pool, trainloader, verbose=True
     # trial별로 고유한 파일명 생성
     import uuid
     trial_id = str(uuid.uuid4())[:8]
-    weights_path = f"models_weights/autoencoder_weights_{trial_id}.pth"
+    weights_path = f"clustering_DTC/results/models_weights/autoencoder_weights_{trial_id}.pth"
     
     # 디렉토리가 없으면 생성
-    os.makedirs("models_weights", exist_ok=True)
+    os.makedirs("clustering_DTC/results/models_weights", exist_ok=True)
     
     # 안전한 파일 저장
     try:
@@ -198,8 +198,8 @@ def visualize_pca(data, labels, title, filename):
         data=df, x="PC1", y="PC2", hue="Cluster", palette="tab10", s=50, alpha=0.8
     )
     plt.title(title)
-    os.makedirs("results/pca", exist_ok=True)
-    plt.savefig(f"results/pca/{filename}", dpi=300)
+    os.makedirs("clustering_DTC/results/pca", exist_ok=True)
+    plt.savefig(f"clustering_DTC/results/pca/{filename}", dpi=300)
     print(f"PCA visualization saved to {filename}")
     plt.close()
 
@@ -216,8 +216,8 @@ def visualize_tsne(data, labels, title, filename, perplexity=30, n_iter=1000):
         data=df, x="t-SNE1", y="t-SNE2", hue="Cluster", palette="tab10", s=50, alpha=0.8
     )
     plt.title(title)
-    os.makedirs("results/t-sne", exist_ok=True)
-    plt.savefig(f"results/t-sne/{filename}", dpi=300)
+    os.makedirs("clustering_DTC/results/t-sne", exist_ok=True)
+    plt.savefig(f"clustering_DTC/results/t-sne/{filename}", dpi=300)
     print(f"t-SNE visualization saved to {filename}")
     plt.close()
 

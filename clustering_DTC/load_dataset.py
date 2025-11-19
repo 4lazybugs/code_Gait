@@ -45,28 +45,11 @@ class CustomDataset(Dataset):
     
 
 def get_long_loader(args):
-    # 데이터 로드
-    if args.mode == 'sample':
-        dataset_dir = "dataset/sample_trajs.xlsx"
-        df_total = pd.read_excel(dataset_dir, engine='openpyxl', sheet_name='Sheet1', header=0)
-        df_angle_2 = df_total.rename(columns={'Unnamed: 0':'name'})
-        df_total = df_total.drop('Unnamed: 0', axis=1)
-    
-    else:
-        raw_ang = "../../trajs/raw/masking_total_data_intp.xlsx"
-        raw_avel = "../../trajs/raw/masking_total_avel_intp.xlsx"
-        ang = raw_ang
-        avel = raw_avel
 
-        filename_angle = ang
-        df_angle = pd.read_excel(filename_angle, engine='openpyxl', sheet_name='Sheet1', header=0)
-        df_angle_2 = df_angle.rename(columns={'Unnamed: 0':'name'})
-        df_angle = df_angle.drop('Unnamed: 0', axis=1)
-        filename_vel = avel
-        df_vel = pd.read_excel(filename_vel, engine='openpyxl', sheet_name='Sheet1', header=0)
-        df_vel = df_vel.drop('Unnamed: 0', axis=1)
-        df_total = pd.concat([df_angle, df_vel], axis=1)
-        #df_total = df_angle
+    dataset_dir = "dataset/sample_trajs.xlsx"
+    df_total = pd.read_excel(dataset_dir, engine='openpyxl', sheet_name='Sheet1', header=0)
+    df_angle_2 = df_total.rename(columns={'Unnamed: 0':'name'})
+    df_total = df_total.drop('Unnamed: 0', axis=1)
 
     # 결측치를 특정 값으로 대체 및 마스크 생성
     df_total = df_total.fillna(999)  # NaN을 999로 대체
